@@ -23,6 +23,8 @@
 
 package com.aoapps.servlet.filter;
 
+import com.aoapps.lang.concurrent.TaskWrappers;
+import com.aoapps.lang.concurrent.ThreadLocalsTaskWrapper;
 import jakarta.servlet.DispatcherType;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
@@ -44,9 +46,20 @@ public class FunctionContext implements Filter {
 
   private static final String INIT_ERROR_MESSAGE = "Function context not initialized.  Please install FunctionContext filter to web.xml";
 
-  static final ThreadLocal<ServletContext> servletContextTL = new ThreadLocal<>();
-  static final ThreadLocal<HttpServletRequest> requestTL = new ThreadLocal<>();
-  static final ThreadLocal<HttpServletResponse> responseTL = new ThreadLocal<>();
+  /**
+   * TODO: Make private once {@link FunctionContextCallable} is removed.
+   */
+  static final ThreadLocal<ServletContext> servletContextTL = new ThreadLocal<>(); // TODO: Make private once this class is removed
+
+  /**
+   * TODO: Make private once {@link FunctionContextCallable} is removed.
+   */
+  static final ThreadLocal<HttpServletRequest> requestTL = new ThreadLocal<>(); // TODO: Make private once this class is removed
+
+  /**
+   * TODO: Make private once {@link FunctionContextCallable} is removed.
+   */
+  static final ThreadLocal<HttpServletResponse> responseTL = new ThreadLocal<>(); // TODO: Make private once this class is removed
 
   /**
    * Gets the {@link ServletContext} associated with the current thread.
@@ -146,5 +159,9 @@ public class FunctionContext implements Filter {
   @Override
   public void destroy() {
     filterServletContext = null;
+  }
+
+  static {
+    TaskWrappers.register(new ThreadLocalsTaskWrapper(servletContextTL, requestTL, responseTL));
   }
 }

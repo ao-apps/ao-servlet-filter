@@ -37,7 +37,7 @@ along with ao-servlet-filter.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-29T21:37:35-05:00"
-    dateModified="2026-02-05T18:09:30Z"
+    dateModified="2026-12-04T21:58:56Z"
   >
     <c:set var="latestRelease" value="4.0.0" />
     <c:if test="${
@@ -51,7 +51,11 @@ along with ao-servlet-filter.  If not, see <https://www.gnu.org/licenses/>.
         groupId="@{project.groupId}"
         artifactId="@{documented.artifactId}"
         scmUrl="@{project.scm.url}"
-      />
+      >
+        <ul>
+          <li>Using new <code>TaskWrapper</code> API and registry to support greater dependency decoupling.</li>
+        </ul>
+      </changelog:release>
     </c:if>
 
     <changelog:release
