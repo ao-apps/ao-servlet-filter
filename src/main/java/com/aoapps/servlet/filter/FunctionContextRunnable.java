@@ -1,6 +1,6 @@
 /*
  * ao-servlet-filter - Reusable Java library of servlet filters.
- * Copyright (C) 2016, 2021, 2022, 2024  AO Industries, Inc.
+ * Copyright (C) 2016, 2021, 2022, 2024, 2026  AO Industries, Inc.
  *     support@aoindustries.com
  *     7262 Bull Pen Cir
  *     Mobile, AL 36695
@@ -24,15 +24,20 @@
 package com.aoapps.servlet.filter;
 
 import com.aoapps.lang.concurrent.ThreadLocalsRunnable;
+import com.aoapps.lang.concurrent.ThreadLocalsTaskWrapper;
 
 /**
  * Maintains current function context for the provided runnable.
+ *
+ * @deprecated  function context is now automatically maintained via {@link ThreadLocalsTaskWrapper}
  */
+@Deprecated(forRemoval = true) // TODO: Remove once a new version of ao-concurrent is released
 public class FunctionContextRunnable extends ThreadLocalsRunnable {
 
   /**
    * Creates a new {@link FunctionContextRunnable}.
    */
+  @SuppressWarnings("removal")
   public FunctionContextRunnable(Runnable task) {
     super(task, FunctionContextCallable.threadLocals);
   }
