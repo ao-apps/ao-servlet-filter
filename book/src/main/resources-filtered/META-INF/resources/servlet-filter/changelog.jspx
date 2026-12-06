@@ -37,9 +37,9 @@ along with ao-servlet-filter.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-29T21:37:35-05:00"
-    dateModified="2026-12-04T21:58:56Z"
+    dateModified="2026-12-06T03:04:39Z"
   >
-    <c:set var="latestRelease" value="4.0.0" />
+    <c:set var="latestRelease" value="4.1.0" />
     <c:if test="${
       fn:endsWith('@{project.version}', '-SNAPSHOT')
       and !fn:endsWith('@{project.version}', '-POST-SNAPSHOT')
@@ -51,12 +51,21 @@ along with ao-servlet-filter.  If not, see <https://www.gnu.org/licenses/>.
         groupId="@{project.groupId}"
         artifactId="@{documented.artifactId}"
         scmUrl="@{project.scm.url}"
-      >
-        <ul>
-          <li>Using new <code>TaskWrapper</code> API and registry to support greater dependency decoupling.</li>
-        </ul>
-      </changelog:release>
+      />
     </c:if>
+
+    <changelog:release
+      projectName="@{documented.name}"
+      version="4.1.0"
+      datePublished="2026-12-06T03:04:39Z"
+      groupId="@{project.groupId}"
+      artifactId="@{documented.artifactId}"
+      scmUrl="@{project.scm.url}"
+    >
+      <ul>
+        <li>Using new <code>TaskWrapper</code> API and registry to support greater dependency decoupling.</li>
+      </ul>
+    </changelog:release>
 
     <changelog:release
       projectName="@{documented.name}"
