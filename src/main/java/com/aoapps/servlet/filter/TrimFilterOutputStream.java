@@ -96,15 +96,10 @@ public class TrimFilterOutputStream extends ServletOutputStream {
     if (contentType != isTrimEnabledCacheContentType) {
       isTrimEnabledCacheResult =
           contentType == null
-              // TODO: content types are case-insensitive
-              || contentType.equals(ContentType.XHTML)
-              || contentType.startsWith(ContentType.XHTML + ";")
-              || contentType.equals(ContentType.HTML)
-              || contentType.startsWith(ContentType.HTML + ";")
-              || contentType.equals(ContentType.XML)
-              || contentType.startsWith(ContentType.XML + ";")
-              || contentType.equals(ContentType.XML_OLD)
-              || contentType.startsWith(ContentType.XML_OLD + ";");
+              || TrimFilterWriter.isContentType(contentType, ContentType.XHTML)
+              || TrimFilterWriter.isContentType(contentType, ContentType.HTML)
+              || TrimFilterWriter.isContentType(contentType, ContentType.XML)
+              || TrimFilterWriter.isContentType(contentType, ContentType.XML_OLD);
       isTrimEnabledCacheContentType = contentType;
     }
     return isTrimEnabledCacheResult;
