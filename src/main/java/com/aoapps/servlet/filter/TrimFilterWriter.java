@@ -71,6 +71,17 @@ public class TrimFilterWriter extends PrintWriter {
   private String isTrimEnabledCacheContentType;
   private boolean isTrimEnabledCacheResult;
 
+  static boolean isContentType(String contentType, String compareTo) {
+    if (contentType.equalsIgnoreCase(compareTo)) {
+      return true;
+    }
+    int compareToLen = compareTo.length();
+    return
+        contentType.length() > compareToLen
+        && contentType.charAt(compareToLen) == ';'
+        && contentType.regionMatches(true, 0, compareTo, 0, compareToLen);
+  }
+
   /**
    * Determines if trimming is enabled based on the output content type.
    *
@@ -83,15 +94,10 @@ public class TrimFilterWriter extends PrintWriter {
     if (contentType != isTrimEnabledCacheContentType) {
       isTrimEnabledCacheResult =
           contentType == null
-              // TODO: content types are case-insensitive
-              || contentType.equals(ContentType.XHTML)
-              || contentType.startsWith(ContentType.XHTML + ";")
-              || contentType.equals(ContentType.HTML)
-              || contentType.startsWith(ContentType.HTML + ";")
-              || contentType.equals(ContentType.XML)
-              || contentType.startsWith(ContentType.XML + ";")
-              || contentType.equals(ContentType.XML_OLD)
-              || contentType.startsWith(ContentType.XML_OLD + ";");
+              || isContentType(contentType, ContentType.XHTML)
+              || isContentType(contentType, ContentType.HTML)
+              || isContentType(contentType, ContentType.XML)
+              || isContentType(contentType, ContentType.XML_OLD);
       isTrimEnabledCacheContentType = contentType;
     }
     return isTrimEnabledCacheResult;
